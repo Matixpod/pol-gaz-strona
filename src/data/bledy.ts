@@ -136,7 +136,7 @@ export const kodyRozszerzone: Record<string, Rozszerzenie> = {
   },
   'buderus-3a': {
     znaczenie:
-      'Kod 3A 264 w kotłach Buderus oznacza awarię wentylatora palnika: transport powietrza zatrzymał się w czasie pracy kotła. W instrukcji GB172i kod jest opisany jako „Awaria wentylatora”, w GB172T jako „Transport powietrza zatrzymany w fazie pracy” — obie wersje wskazują na ten sam zespół.',
+      'Kod 3A 264 w kotłach Buderus oznacza awarię wentylatora palnika: transport powietrza zatrzymał się w czasie pracy kotła. W instrukcji GB172i kod jest opisany jako „Awaria wentylatora”, a w GB172T jako „Transport powietrza zatrzymany w fazie pracy” — to dwa opisy tej samej usterki, bo w obu przypadkach winny jest wentylator.',
     przyczyny: [
       'zabrudzony lub zablokowany wentylator',
       'uszkodzony przewód lub wtyczka wentylatora',
