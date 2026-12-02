@@ -3,7 +3,9 @@
   "version": "1.0.0",
   "private": true,
   "scripts": {
+    "predev": "node scripts/protokol-dodatki.mjs",
     "dev": "next dev",
+    "prebuild": "node scripts/protokol-dodatki.mjs",
     "build": "next build",
     "start": "next start"
   },

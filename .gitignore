@@ -42,3 +42,6 @@ next-env.d.ts
 
 # narzędzia
 .playwright-mcp/
+
+# generowane przez scripts/protokol-dodatki.mjs
+/public/protokol-dodatki/index.html

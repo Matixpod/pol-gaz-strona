@@ -12,7 +12,7 @@ Folder nie jest repozytorium git. Przed wdrożeniem na Vercel trzeba je założy
 
 ## Zasady nienaruszalne
 
-1. **`/protokol` zostaje bez zmian.** To narzędzie właściciela (drukowany protokół serwisowy). Jest wierną kopią wersji live w `public/protokol-app/` (HTML i skompilowane skrypty), podpiętą przez `rewrites` w `next.config.ts`. Nie edytuj tych plików, nie przenoś ich i nie przepisuj strony na nowy komponent. Protokół zapisuje podpowiedzi w `localStorage` przeglądarki właściciela (klucz `formSuggestions`), więc musi działać pod tym samym adresem i domeną.
+1. **Kopia `/protokol` zostaje bez zmian, ulepszenia tylko jako dodatki.** To narzędzie właściciela (drukowany protokół serwisowy). Jest wierną kopią wersji live w `public/protokol-app/` (HTML i skompilowane skrypty, źródeł nie ma). Nie edytuj tych plików, nie przenoś ich i nie przepisuj strony na nowy komponent. Ulepszenia dopisuj w `public/protokol-dodatki/dodatki.js`: `scripts/protokol-dodatki.mjs` (uruchamiany przez `predev` i `prebuild`) skleja z kopii plik `public/protokol-dodatki/index.html` z dołączonym skryptem, a `rewrites` w `next.config.ts` kieruje na niego `/protokol`. `PROTOKOL_DODATKI = false` przywraca czystą kopię. Dodatki nie zmieniają treści ani wydruku (w druku są ukryte). Wartości pól wpisują przez natywny setter i zdarzenie `input`, bo protokół to React. Protokół zapisuje podpowiedzi w `localStorage` przeglądarki właściciela (klucz `formSuggestions`, dodatki go nie dotykają; historia klientów ma klucz `protokolKlienci`), więc musi działać pod tym samym adresem i domeną (uwaga na `www.` przy migracji).
 2. **Nie wymyślaj faktów o firmie.** Ceny, uprawnienia, autoryzacje, liczby, godziny i opinie pochodzą wyłącznie od właściciela. Brakujący fakt oznacz `TODO(właściciel)` i zapytaj.
 3. **Jedna wersja każdego faktu.** Dane firmy są w `src/data/firma.ts`. Treść, stopka i dane strukturalne czytają stamtąd.
 4. **Bez widocznych gradientów**, bez animacji ozdobnych. Szczegóły w `DESIGN.md`.
@@ -45,7 +45,8 @@ Do uzupełnienia (`TODO(właściciel)` w kodzie):
 - potwierdzenie list modeli na stronach marek (`src/data/marki.ts`),
 - przegląd opisów przyczyn na stronach kodów błędów (`kodyRozszerzone` w `src/data/bledy.ts`) oraz kodów z notatką w polu `uwagi` w `bledy.json`; pięć kodów nie ma źródła: Buderus 4A, IC, E0, Vaillant F37, Beretta D,
 - prawdziwe zdjęcia z pracy i zdjęcia kotłów; do tego czasu jedynym zdjęciem jest `statuetka-beretta.jpg`,
-- przegląd tekstu polityki prywatności.
+- przegląd tekstu polityki prywatności,
+- decyzja, czy w polityce prywatności wspomnieć, że protokół sprawdza adres klienta w państwowym rejestrze adresów (GUGiK) przy uzupełnianiu kodu pocztowego.
 
 Nieużywane, bo niepotwierdzone: „ponad 37 000 napraw”, „2 serwisantów”, „najstarszy serwis w Szczecinie”, ocena 5,0 z 47 opinii.
 
@@ -78,6 +79,8 @@ src/components/ui.tsx    hero podstron, blok odpowiedzi, pytania, CTA, autor
 src/app/[slug]/          szablon stron usług i marek
 src/app/bledy-kotlow/    indeks kodów i strony pojedynczych kodów
 public/protokol-app/     kopia /protokol — nie ruszać
+public/protokol-dodatki/ dodatki do /protokol: kod pocztowy (rejestr GUGiK UUG), nazwa PDF, +1 rok, klient z historii
+scripts/protokol-dodatki.mjs  skleja /protokol z dodatkami (index.html generowany, w .gitignore)
 ```
 
 Adresy:

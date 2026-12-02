@@ -1,4 +1,14 @@
+import { existsSync } from 'node:fs'
 import type { NextConfig } from 'next'
+
+// /protokol z dodatkami (kod pocztowy, nazwa PDF, +1 rok, klient z historii).
+// Wersję z dodatkami składa scripts/protokol-dodatki.mjs z nietkniętej kopii.
+// false albo brak wygenerowanego pliku = czysta kopia public/protokol-app.
+const PROTOKOL_DODATKI = true
+const protokolStrona =
+  PROTOKOL_DODATKI && existsSync('public/protokol-dodatki/index.html')
+    ? '/protokol-dodatki/index.html'
+    : '/protokol-app/index.html'
 
 const nextConfig: NextConfig = {
   trailingSlash: true,
@@ -9,8 +19,8 @@ const nextConfig: NextConfig = {
   },
   async rewrites() {
     return {
-      // /protokol to wierna kopia narzędzia właściciela (public/protokol-app). Nie zmieniać.
-      beforeFiles: [{ source: '/protokol', destination: '/protokol-app/index.html' }],
+      // /protokol to wierna kopia narzędzia właściciela (public/protokol-app). Kopii nie zmieniać.
+      beforeFiles: [{ source: '/protokol', destination: protokolStrona }],
       afterFiles: [],
       fallback: [],
     }
@@ -29,6 +39,7 @@ const nextConfig: NextConfig = {
       { source: '/fonts/:path*', headers: [{ key: 'Cache-Control', value: 'public, max-age=31536000, immutable' }] },
       { source: '/protokol', headers: [{ key: 'X-Robots-Tag', value: 'noindex, nofollow' }] },
       { source: '/protokol-app/:path*', headers: [{ key: 'X-Robots-Tag', value: 'noindex, nofollow' }] },
+      { source: '/protokol-dodatki/:path*', headers: [{ key: 'X-Robots-Tag', value: 'noindex, nofollow' }] },
     ]
   },
 }
