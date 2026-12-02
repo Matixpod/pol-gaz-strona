@@ -182,10 +182,15 @@
   function ulicaPasuje(wpisana, zRejestru) {
     var szukane = slowaUlicy(wpisana)
     if (!szukane.length) return !zRejestru
-    var slowa = bezOgonkow(zRejestru).replace(/[.,]/g, ' ').split(/\s+/)
+    var slowa = bezOgonkow(zRejestru).replace(/[.,]/g, ' ').split(/\s+/).filter(Boolean)
+    function zgodne(s, w) {
+      return s.length >= 3 ? w.indexOf(s) === 0 : w === s
+    }
+    // Ostatnie słowo (zwykle nazwisko patrona) musi się zgadzać: „Jana 5” nie może trafić w „Jana Pawła II 5”.
+    if (!slowa.length || !zgodne(szukane[szukane.length - 1], slowa[slowa.length - 1])) return false
     return szukane.every(function (s) {
       return slowa.some(function (w) {
-        return s.length >= 3 ? w.indexOf(s) === 0 : w === s
+        return zgodne(s, w)
       })
     })
   }
@@ -209,7 +214,11 @@
         clearTimeout(czas)
         var wyniki = j && j.results ? Object.keys(j.results).map(function (k) { return j.results[k] }) : []
         return wyniki.filter(function (w) {
-          if (!w.code) return false
+          // Odpowiedź z zewnątrz: do formularza trafia tylko kod w formacie NN-NNN.
+          if (!w || typeof w.code !== 'string' || !/^\d{2}-\d{3}$/.test(w.code)) return false
+          if (typeof w.city !== 'string' || w.city.length > 80) return false
+          if (w.street != null && (typeof w.street !== 'string' || w.street.length > 120)) return false
+          if (String(w.number).length > 12) return false
           var km = Math.hypot(w.x - SZCZECIN[0], w.y - SZCZECIN[1]) / 1000
           return isFinite(km) && km <= PROMIEN_KM
         })
