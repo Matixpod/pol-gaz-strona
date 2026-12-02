@@ -1,7 +1,7 @@
 // Kody błędów. `bledy.json` to 179 kodów ze strony live. 24.11.2026 opisy i rozwiązania sprawdzono w instrukcjach
 // producentów (adres w polu `zrodlo`) i przepisano tak, by użytkownik dostawał tylko czynności bezpieczne.
 // `kodyRozszerzone` to osobne strony dla kodów, które mają wyświetlenia w Search Console
-// (Junkers 2951, 227, 1023, 224, A4, A7, F0, 2961; Buderus 6L 229) oraz najczęstsze kody
+// (Junkers 2951, 227, 1023, 224, A4, A7, F0, 2961; Buderus 6L 229, 3A) oraz najczęstsze kody
 // Vaillant i Beretta. TODO(właściciel): przejrzeć opisy przyczyn jako autor.
 
 import dane from './bledy.json'
@@ -133,6 +133,22 @@ export const kodyRozszerzone: Record<string, Rozszerzenie> = {
     przyczyny: ['zabrudzona lub zużyta elektroda jonizacyjna', 'spadek ciśnienia gazu', 'zatkany syfon kondensatu', 'niedrożne odprowadzenie spalin'],
     sprawdz: [zaworGazu, inneUrzadzenia, resetRaz],
     kiedyDzwonic: 'Jeśli błąd 6L 229 wraca, serwisant sprawdzi elektrodę, przewody i parametry spalania.',
+  },
+  'buderus-3a': {
+    znaczenie:
+      'Kod 3A 264 w kotłach Buderus oznacza awarię wentylatora palnika: transport powietrza zatrzymał się w czasie pracy kotła. W instrukcji GB172i kod jest opisany jako „Awaria wentylatora”, w GB172T jako „Transport powietrza zatrzymany w fazie pracy” — obie wersje wskazują na ten sam zespół.',
+    przyczyny: [
+      'zabrudzony lub zablokowany wentylator',
+      'uszkodzony przewód lub wtyczka wentylatora',
+      'niedrożny przewód spalinowo-powietrzny',
+      'rzadziej: usterka presostatu różnicy ciśnień',
+    ],
+    sprawdz: [
+      'Sprawdź, czy kocioł ma zasilanie.',
+      'Poczekaj chwilę: usterka jest zwykle przemijająca i kocioł często wznawia pracę sam.',
+      resetRaz,
+    ],
+    kiedyDzwonic: 'Jeśli błąd 3A 264 wraca albo kocioł nie rusza po resecie, zadzwoń. Serwisant sprawdzi wentylator, jego przewód i instalację spalinowo-powietrzną.',
   },
   'vaillant-f28': {
     znaczenie: 'Kod F28 w kotłach Vaillant oznacza nieudany zapłon: po kilku próbach kocioł nie wykrył płomienia i się zablokował.',
