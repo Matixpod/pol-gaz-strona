@@ -111,6 +111,18 @@
       '.pgd-kod:empty{display:none}',
       '.pgd-kod button{display:inline-block;margin:4px 6px 0 0;padding:8px 10px;min-height:40px;border:1px solid #2563eb;border-radius:6px;background:#eff6ff;color:#1e3a8a;font-size:13px;text-align:left}',
       '.pgd-kod .pgd-ok{color:#166534}',
+      // Nagłówek z logo: ekran i wydruk.
+      '.pgd-naglowek{display:flex;align-items:center;gap:12px;margin:0 0 8px;padding-bottom:8px;border-bottom:1px solid #d1d5db}',
+      '.pgd-logo{width:56px;height:56px;object-fit:contain;flex:0 0 56px}',
+      '.pgd-firma{font-size:18px;font-weight:700;color:#0b2d4a;line-height:1.2}',
+      '.pgd-firma>span{display:block}',
+      '.pgd-rownowaga{display:none}',
+      '@media print{',
+      '.pgd-naglowek{float:left;width:190px;height:36px;margin:0;padding:0;border:0;gap:8px}',
+      '.pgd-logo{width:36px;height:36px;flex-basis:36px}',
+      '.pgd-firma{font-size:12px;line-height:1.25}',
+      '.pgd-rownowaga{display:block;float:right;width:190px;height:36px}',
+      '}',
       // Sekcja części i kontroli: tylko ekran, wydruk bez zmian.
       '@media screen{',
       '.pgd-stos{flex-wrap:wrap;row-gap:4px}',
@@ -239,7 +251,8 @@
     var city = pole('city')
     if (!city) return
     var nazwa = miejscowoscBezKodu(city.value)
-    ustaw(city, nazwa ? nazwa + ' ' + kod : kod)
+    // Kolejność jak w adresie pocztowym: „71-324 Szczecin”.
+    ustaw(city, nazwa ? kod + ' ' + nazwa : kod)
     ostatniAutoKod = kod
   }
 
@@ -410,6 +423,38 @@
    * Tylko ekran: klasy pomocnicze dla stylów w @media screen. Wydruk zostaje bez zmian,
    * bo żadna z tych klas nie ma reguł dla druku, a React nie nadpisuje stałego className.
    */
+  // ------------------------------------------------------- nagłówek z logo
+
+  /**
+   * Logo i nazwa firmy nad tytułem protokołu, widoczne także na wydruku (na prośbę właściciela).
+   * Logo to plik, którego używa też kopia protokołu (wielkość liter ma znaczenie na Vercelu).
+   */
+  function initNaglowek() {
+    var tytul = Array.prototype.find.call(document.querySelectorAll('h1'), function (h) {
+      return h.textContent.trim() === 'Protokół Serwisowy'
+    })
+    if (!tytul) return
+    var blokTytulu = tytul.parentElement
+    var naglowek = el('div', 'pgd-naglowek')
+    var logo = el('img', 'pgd-logo')
+    logo.src = '/images/pol-gaz-logo.WebP'
+    logo.alt = 'POL-GAZ'
+    logo.width = 56
+    logo.height = 56
+    naglowek.appendChild(logo)
+    var firma = el('span', 'pgd-firma')
+    firma.appendChild(el('span', null, 'POL-GAZ'))
+    firma.appendChild(document.createTextNode(' '))
+    firma.appendChild(el('span', null, 'Wojciech Podporski'))
+    naglowek.appendChild(firma)
+    // Na wydruku nagłówek opływa tytuł z lewej, a ten pusty element z prawej, żeby tytuł
+    // został na środku i protokół nie urósł (inaczej nie mieści się na jednej kartce A4).
+    var rownowaga = el('div', 'pgd-rownowaga')
+    rownowaga.setAttribute('aria-hidden', 'true')
+    blokTytulu.parentNode.insertBefore(naglowek, blokTytulu)
+    blokTytulu.parentNode.insertBefore(rownowaga, blokTytulu)
+  }
+
   function initUklad() {
     var spany = document.querySelectorAll('span, div')
     var etykietyStos = [
@@ -631,7 +676,7 @@
   }
 
   poHydratacji(function () {
-    var kroki = [dodajStyle, initUklad, initKod, initWydruk, initRok, initHistoria]
+    var kroki = [dodajStyle, initNaglowek, initUklad, initKod, initWydruk, initRok, initHistoria]
     kroki.forEach(function (krok) {
       try {
         krok()
