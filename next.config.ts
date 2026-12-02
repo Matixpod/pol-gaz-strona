@@ -40,6 +40,7 @@ const nextConfig: NextConfig = {
       { source: '/protokol', headers: [{ key: 'X-Robots-Tag', value: 'noindex, nofollow' }] },
       { source: '/protokol-app/:path*', headers: [{ key: 'X-Robots-Tag', value: 'noindex, nofollow' }] },
       { source: '/protokol-dodatki/:path*', headers: [{ key: 'X-Robots-Tag', value: 'noindex, nofollow' }] },
+      { source: '/protokol-ramka/', headers: [{ key: 'X-Robots-Tag', value: 'noindex, nofollow' }] },
     ]
   },
 }

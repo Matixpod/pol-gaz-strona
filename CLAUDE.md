@@ -12,7 +12,7 @@ Folder nie jest repozytorium git. Przed wdrożeniem na Vercel trzeba je założy
 
 ## Zasady nienaruszalne
 
-1. **Kopia `/protokol` zostaje bez zmian, ulepszenia tylko jako dodatki.** To narzędzie właściciela (drukowany protokół serwisowy). Jest wierną kopią wersji live w `public/protokol-app/` (HTML i skompilowane skrypty, źródeł nie ma). Nie edytuj tych plików, nie przenoś ich i nie przepisuj strony na nowy komponent. Ulepszenia dopisuj w `public/protokol-dodatki/dodatki.js`: `scripts/protokol-dodatki.mjs` (uruchamiany przez `predev` i `prebuild`) skleja z kopii plik `public/protokol-dodatki/index.html` z dołączonym skryptem, a `rewrites` w `next.config.ts` kieruje na niego `/protokol`. `PROTOKOL_DODATKI = false` przywraca czystą kopię. Dodatki nie zmieniają treści protokołu i są ukryte w druku. Jedyny wyjątek, na prośbę właściciela, to nagłówek z logo i nazwą „POL-GAZ Wojciech Podporski”: na wydruku stoi obok tytułu, żeby protokół nadal mieścił się na jednej kartce A4. Każdą zmianę widoczną w druku sprawdzaj, generując PDF i licząc strony. Wartości pól wpisują przez natywny setter i zdarzenie `input`, bo protokół to React. Protokół zapisuje podpowiedzi w `localStorage` przeglądarki właściciela (klucz `formSuggestions`, dodatki go nie dotykają; historia klientów ma klucz `protokolKlienci`), więc musi działać pod tym samym adresem i domeną (uwaga na `www.` przy migracji).
+1. **Kopia `/protokol` zostaje bez zmian, ulepszenia tylko jako dodatki.** To narzędzie właściciela (drukowany protokół serwisowy). Jest wierną kopią wersji live w `public/protokol-app/` (HTML i skompilowane skrypty, źródeł nie ma). Nie edytuj tych plików, nie przenoś ich i nie przepisuj strony na nowy komponent. Ulepszenia dopisuj w `public/protokol-dodatki/dodatki.js`: `scripts/protokol-dodatki.mjs` (uruchamiany przez `predev` i `prebuild`) skleja z kopii plik `public/protokol-dodatki/index.html` z dołączonym skryptem, a `rewrites` w `next.config.ts` kieruje na niego `/protokol`. `PROTOKOL_DODATKI = false` przywraca czystą kopię. Dodatki nie zmieniają treści protokołu i są ukryte w druku. Jedyny wyjątek, na prośbę właściciela, to nagłówek z logo i nazwą „POL-GAZ Wojciech Podporski”: na wydruku stoi obok tytułu, żeby protokół nadal mieścił się na jednej kartce A4. Każdą zmianę widoczną w druku sprawdzaj, generując PDF i licząc strony. Stary nagłówek i stopka kopii (z niepotwierdzonymi treściami) są ukryte; w ich miejsce dodatki wstawiają nagłówek i stopkę nowej strony pobrane z `/protokol-ramka/` (noindex), ze stylami w shadow DOM, żeby nie ruszyły formularza ani wydruku. Zmiana `Header.tsx` lub `Footer.tsx` trafia więc do protokołu sama. Wartości pól wpisują przez natywny setter i zdarzenie `input`, bo protokół to React. Protokół zapisuje podpowiedzi w `localStorage` przeglądarki właściciela (klucz `formSuggestions`, dodatki go nie dotykają; historia klientów ma klucz `protokolKlienci`), więc musi działać pod tym samym adresem i domeną (uwaga na `www.` przy migracji).
 2. **Nie wymyślaj faktów o firmie.** Ceny, uprawnienia, autoryzacje, liczby, godziny i opinie pochodzą wyłącznie od właściciela. Brakujący fakt oznacz `TODO(właściciel)` i zapytaj.
 3. **Jedna wersja każdego faktu.** Dane firmy są w `src/data/firma.ts`. Treść, stopka i dane strukturalne czytają stamtąd.
 4. **Bez widocznych gradientów**, bez animacji ozdobnych. Szczegóły w `DESIGN.md`.
@@ -79,7 +79,8 @@ src/components/ui.tsx    hero podstron, blok odpowiedzi, pytania, CTA, autor
 src/app/[slug]/          szablon stron usług i marek
 src/app/bledy-kotlow/    indeks kodów i strony pojedynczych kodów
 public/protokol-app/     kopia /protokol — nie ruszać
-public/protokol-dodatki/ dodatki do /protokol: kod pocztowy (rejestr GUGiK UUG), nazwa PDF, +1 rok, klient z historii
+public/protokol-dodatki/ dodatki do /protokol: kod pocztowy (rejestr GUGiK UUG), nazwa PDF, +1 rok, klient z historii, nagłówek i stopka nowej strony
+src/app/protokol-ramka/  źródło nagłówka i stopki dla /protokol (noindex, poza mapą witryny)
 scripts/protokol-dodatki.mjs  skleja /protokol z dodatkami (index.html generowany, w .gitignore)
 ```
 
@@ -97,7 +98,8 @@ Adresy:
 /bledy-kotlow/                 pełna lista kodów
 /bledy-kotlow/{marka}-{kod}/   12 kodów wybranych z Search Console
 /obszar-dzialania/  /o-firmie/  /kontakt/  /polityka-prywatnosci/
-/protokol/                     bez zmian, noindex
+/protokol/                     kopia + dodatki, noindex
+/protokol-ramka/              nagłówek i stopka dla /protokol, noindex
 ```
 
 Nową stronę usługi lub marki dodaje się wpisem w pliku danych; szablon, mapa witryny, stopka i menu zaktualizują się same. Nową stronę kodu dodaje się wpisem w `kodyRozszerzone`.

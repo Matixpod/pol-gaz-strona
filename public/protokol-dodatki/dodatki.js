@@ -109,7 +109,8 @@
       '.pgd-kod{margin:2px 0 4px 8.5rem;font-size:13px;line-height:1.35;color:#4b5563}',
       '@media (max-width:640px){.pgd-kod{margin-left:0}}',
       '.pgd-kod:empty{display:none}',
-      '.pgd-kod button{display:inline-block;margin:4px 6px 0 0;padding:8px 10px;min-height:40px;border:1px solid #2563eb;border-radius:6px;background:#eff6ff;color:#1e3a8a;font-size:13px;text-align:left}',
+      '.pgd-kod button{display:inline-block;margin:4px 6px 0 0;padding:8px 10px;min-height:40px;border:1px solid #12245b;border-radius:4px;background:#f2f4f8;color:#12245b;font-size:13px;text-align:left;transition:background-color 150ms}',
+      '.pgd-kod button:hover{background:#e3e7f0}',
       '.pgd-kod .pgd-ok{color:#166534}',
       // Nagłówek z logo: ekran i wydruk.
       '.pgd-naglowek{display:flex;align-items:center;gap:12px;margin:0 0 8px;padding-bottom:8px;border-bottom:1px solid #d1d5db}',
@@ -135,8 +136,18 @@
       '.pgd-czesci .space-y-1>.flex>.relative{flex:1 1 auto}',
       '}',
       '@media screen and (max-width:767px){.pgd-czesci{grid-template-columns:1fr;gap:20px}}',
-      '.pgd-rok{flex:0 0 auto;padding:6px 12px;min-height:40px;border:1px solid #9ca3af;border-radius:6px;background:#f3f4f6;font-size:13px;white-space:nowrap}',
-      '.pgd-hist-btn{padding:8px 14px;border:1px solid #9ca3af;border-radius:4px;background:#f3f4f6;color:#111827}',
+      '.pgd-rok{flex:0 0 auto;padding:6px 12px;min-height:40px;border:1px solid #d7dce7;border-radius:4px;background:#fff;color:#12245b;font-size:13px;font-weight:600;white-space:nowrap;transition:background-color 150ms}',
+      '.pgd-rok:hover{background:#f2f4f8}',
+      '.pgd-hist-btn{padding:8px 14px;border:1px solid #d7dce7;border-radius:4px;background:#fff;color:#12245b;font-weight:600;transition:background-color 150ms}',
+      '.pgd-hist-btn:hover{background:#f2f4f8}',
+      // Reszta wyglądu protokołu w palecie nowej strony (DESIGN.md), tylko na ekranie.
+      '@media screen{',
+      '.pgd-tlo{background:#f2f4f8!important}',
+      '.pgd-karta{border:1px solid #d7dce7;border-radius:8px;box-shadow:0 2px 12px rgb(11 23 56/.08)!important}',
+      '.pgd-drukuj{background:#12245b!important;border-radius:4px!important;font-weight:600;transition:background-color 150ms}',
+      '.pgd-drukuj:hover{background:#0b1738!important}',
+      '.pgd-pasek{border-bottom-color:#d7dce7!important}',
+      '}',
       '.pgd-panel{position:fixed;inset:0;z-index:1000;display:flex;align-items:flex-end;justify-content:center;background:rgba(17,24,39,.45)}',
       '@media (min-width:641px){.pgd-panel{align-items:center}}',
       '.pgd-okno{display:flex;flex-direction:column;width:100%;max-width:560px;max-height:88vh;background:#fff;border-radius:12px 12px 0 0;color:#111827}',
@@ -144,17 +155,19 @@
       '.pgd-gora{display:flex;align-items:center;gap:8px;padding:12px 14px;border-bottom:1px solid #e5e7eb}',
       '.pgd-gora strong{flex:1;font-size:16px}',
       '.pgd-zamknij{min-width:44px;min-height:44px;border:0;background:none;font-size:22px;line-height:1}',
-      '.pgd-szukaj{margin:10px 14px;padding:10px 12px;border:1px solid #9ca3af;border-radius:8px;font-size:16px}',
+      '.pgd-szukaj{margin:10px 14px;padding:10px 12px;border:1px solid #d7dce7;border-radius:4px;font-size:16px}',
       '.pgd-lista{flex:1;overflow-y:auto;padding:0 6px 6px}',
       '.pgd-wpis{display:flex;align-items:stretch;border-bottom:1px solid #f3f4f6}',
       '.pgd-wybierz{flex:1;padding:10px 8px;border:0;background:none;text-align:left;font-size:14px;line-height:1.4;color:inherit}',
-      '.pgd-wybierz:active{background:#eff6ff}',
+      '.pgd-wybierz:active{background:#f2f4f8}',
       '.pgd-wybierz b{display:block;font-size:15px}',
       '.pgd-wybierz small{display:block;color:#6b7280;font-size:12px}',
       '.pgd-usun{min-width:44px;border:0;background:none;color:#b91c1c;font-size:13px}',
       '.pgd-pusto{padding:20px 14px;color:#6b7280;font-size:14px}',
       '.pgd-dol{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:10px 14px;border-top:1px solid #e5e7eb;font-size:12px;color:#6b7280}',
       '.pgd-dol button{padding:8px 10px;border:1px solid #fca5a5;border-radius:6px;background:#fff;color:#b91c1c;font-size:13px}',
+      '#pgd-gora{position:sticky;top:0;z-index:40}',
+      '@media print{#pgd-gora,#pgd-dol{display:none!important}}',
       '@media print{.pgd-kod,.pgd-rok,.pgd-hist-btn,.pgd-panel{display:none!important}}',
     ].join('\n')
     var s = el('style')
@@ -655,7 +668,115 @@
     if (!drukuj) return
     przyciskHistorii = przycisk('pgd-hist-btn', 'Klient z historii', otworzHistorie)
     drukuj.parentNode.insertBefore(przyciskHistorii, drukuj)
+    // Klasy tylko dla stylów ekranowych (paleta nowej strony); wydruk ich nie używa.
+    drukuj.classList.add('pgd-drukuj')
+    drukuj.parentNode.classList.add('pgd-pasek')
+    var karta = drukuj.closest('.max-w-4xl')
+    if (karta) {
+      karta.classList.add('pgd-karta')
+      if (karta.parentElement) karta.parentElement.classList.add('pgd-tlo')
+    }
     odswiezPrzyciskHistorii()
+  }
+
+  // ------------------------------------------- nagłówek i stopka nowej strony
+
+  /*
+   * Nagłówek i stopkę bierzemy z /protokol-ramka/ (zwykła strona Next.js z układem witryny),
+   * więc menu i dane firmy są zawsze te same co na reszcie strony. Style nowej strony trafiają
+   * do shadow DOM: nie dotykają formularza ani wydruku, a style protokołu nie psują nagłówka.
+   */
+  var RAMKA = '/protokol-ramka/'
+
+  var ramkaDane = (function pobierzRamke() {
+    if (!window.fetch || !document.body.attachShadow) return Promise.reject(new Error('stara przeglądarka'))
+    return fetch(RAMKA, { credentials: 'same-origin' })
+      .then(function (r) {
+        if (!r.ok) throw new Error('HTTP ' + r.status)
+        return r.text()
+      })
+      .then(function (html) {
+        var doc = new DOMParser().parseFromString(html, 'text/html')
+        var header = doc.querySelector('body > header')
+        var footer = doc.querySelector('body > footer')
+        if (!header || !footer) throw new Error('brak nagłówka lub stopki w ' + RAMKA)
+        var arkusze = Array.prototype.map.call(doc.querySelectorAll('link[rel="stylesheet"]'), function (l) {
+          return l.getAttribute('href')
+        })
+        // Tylko arkusze z tej samej domeny.
+        arkusze = arkusze.filter(function (h) {
+          return h && h.charAt(0) === '/' && h.charAt(1) !== '/'
+        })
+        return Promise.all(
+          arkusze.map(function (h) {
+            return fetch(h).then(function (r) {
+              if (!r.ok) throw new Error('HTTP ' + r.status + ' ' + h)
+              return r.text()
+            })
+          })
+        ).then(function (css) {
+          return { header: header, footer: footer, css: css.join('\n') }
+        })
+      })
+  })()
+  // Błąd obsługuje initRamka; tu tylko wyciszamy „unhandled rejection” przed jej startem.
+  ramkaDane.catch(function () {})
+
+  var CSS_GOSPODARZA = [
+    ':host{display:block;color:var(--color-tekst);font-family:var(--font-sans);font-size:1rem;line-height:1.6;text-align:left}',
+    '@media (min-width:768px){:host{font-size:1.0625rem}}',
+    // Pasek „Zadzwoń” u dołu ekranu jest dla klientów; w narzędziu właściciela zasłaniałby formularz.
+    'footer{padding-bottom:0!important}',
+  ].join('\n')
+
+  function wstawWCien(host, element, css) {
+    var cien = host.attachShadow({ mode: 'open' })
+    var styl = document.createElement('style')
+    styl.textContent = css + '\n' + CSS_GOSPODARZA
+    cien.appendChild(styl)
+    cien.appendChild(document.importNode(element, true))
+  }
+
+  function initRamka() {
+    var staryNaglowek = document.querySelector('body > header')
+    var staraStopka = document.querySelector('body > footer')
+    ramkaDane.then(
+      function (d) {
+        // @font-face nie działa w shadow DOM (Chrome), więc kroje deklarujemy w dokumencie.
+        // Nazwy rodzin (IBM Plex, Barlow) nie kolidują z krojem protokołu.
+        var kroje = d.css.match(/@font-face\s*\{[^}]*\}/g) || []
+        var cssCienia = d.css
+          .replace(/@font-face\s*\{[^}]*\}/g, '')
+          // Zmienne zadeklarowane tylko dla :root (np. rodziny krojów) muszą trafić też do :host.
+          .replace(/:root(?![\w-])/g, ':host')
+        var stylKrojow = el('style')
+        stylKrojow.id = 'pgd-ramka-kroje'
+        stylKrojow.textContent = kroje.join('\n')
+        document.head.appendChild(stylKrojow)
+
+        d.footer.querySelectorAll('a.fixed').forEach(function (a) {
+          a.remove()
+        })
+
+        var gora = el('div')
+        gora.id = 'pgd-gora'
+        wstawWCien(gora, d.header, cssCienia)
+        var dol = el('div')
+        dol.id = 'pgd-dol'
+        wstawWCien(dol, d.footer, cssCienia)
+
+        if (staryNaglowek) staryNaglowek.parentNode.insertBefore(gora, staryNaglowek)
+        else document.body.insertBefore(gora, document.body.firstChild)
+        if (staraStopka) staraStopka.parentNode.insertBefore(dol, staraStopka.nextSibling)
+        else document.body.appendChild(dol)
+        document.body.classList.add('pgd-ramka')
+      },
+      function (e) {
+        // Bez ramki protokół działa dalej; zdejmujemy tylko zarezerwowane miejsce na nagłówek.
+        document.body.classList.add('pgd-ramka')
+        if (window.console) console.warn('[protokol-dodatki] ramka', e)
+      }
+    )
   }
 
   // ------------------------------------------------------------------- start
@@ -676,7 +797,7 @@
   }
 
   poHydratacji(function () {
-    var kroki = [dodajStyle, initNaglowek, initUklad, initKod, initWydruk, initRok, initHistoria]
+    var kroki = [dodajStyle, initRamka, initNaglowek, initUklad, initKod, initWydruk, initRok, initHistoria]
     kroki.forEach(function (krok) {
       try {
         krok()

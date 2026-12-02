@@ -4,7 +4,7 @@ import { uslugi } from '@/data/uslugi'
 import { marki } from '@/data/marki'
 import { stronyKodow } from '@/data/bledy'
 
-// /protokol celowo pominięty (narzędzie właściciela, noindex).
+// /protokol i /protokol-ramka/ celowo pominięte (narzędzie właściciela i jego ramka, noindex).
 export default function sitemap(): MetadataRoute.Sitemap {
   const sciezki = [
     '/',
