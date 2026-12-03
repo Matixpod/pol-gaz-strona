@@ -11,7 +11,7 @@ export const firma = {
   telefonHref: 'tel:+48601418645',
   telefonE164: '+48601418645',
   email: 'polgazszczecin@wp.pl',
-  url: 'https://polgaz-szczecin.pl',
+  url: 'https://www.polgaz-szczecin.pl',
   miasto: 'Szczecin',
   wojewodztwo: 'zachodniopomorskie',
   promienKm: 70,

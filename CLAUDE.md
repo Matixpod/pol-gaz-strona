@@ -1,6 +1,6 @@
 # CLAUDE.md — POL-GAZ Szczecin
 
-Strona firmowa serwisu pieców i kotłów gazowych: https://polgaz-szczecin.pl
+Strona firmowa serwisu pieców i kotłów gazowych: https://www.polgaz-szczecin.pl
 
 Dokumenty powiązane: `DESIGN.md` (system wizualny), `PLAN-PRZEBUDOWY.md` (analiza SEO, dane z Search Console, dalsze etapy).
 
